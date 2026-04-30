@@ -55,6 +55,7 @@ namespace Mo3RegUI.Tasks
                     "netsh.exe", "advfirewall firewall add rule name=\"Exception-" + ExePathHash32 + "\" dir=in action=allow program=\"" + exePath + "\"",
                     out int exitCode, out string stdOut, out string stdErr);
 
+                /*
                 if (!string.IsNullOrWhiteSpace(stdOut))
                 {
                     ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Info, Text = stdOut.Trim() });
@@ -64,8 +65,17 @@ namespace Mo3RegUI.Tasks
                 {
                     ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Warning, Text = stdErr.Trim() });
                 }
+                */
 
-                if (exitCode != 0)
+                if (exitCode == 0)
+                {
+                    ReportMessage(this, new TaskMessageEventArgs()
+                    {
+                        Level = MessageLevel.Info,
+                        Text = TextResource.FirewallSettingTask_Success
+                    });
+                }
+                else
                 {
                     // Task_ProcessExitCodeFailure: Process returned exit code {0}. Execution failed.
                     string message = string.Format(TextResource.Task_ProcessExitCodeFailure, exitCode);
