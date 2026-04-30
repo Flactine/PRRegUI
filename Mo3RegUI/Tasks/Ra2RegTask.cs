@@ -54,49 +54,6 @@ namespace Mo3RegUI.Tasks
 
             // Ra2RegTask_RegistryWriteSuccess: Registry write successful.
             ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Info, Text = TextResource.Ra2RegTask_RegistryWriteSuccess });
-
-            if (Constants.RequireBlowfishRegistration)
-            {
-                string blowfishPath = Path.Combine(p.GameDir, "Blowfish.dll");
-                // Register blowfish
-                //_ = DllRegisterServer(); // this failed
-
-                if (!File.Exists(blowfishPath))
-                {
-                    // Ra2RegTask_BlowfishNotFound: Blowfish.dll file not found.
-                throw new Exception(TextResource.Ra2RegTask_BlowfishNotFound);
-                }
-
-                ConsoleCommandManager.RunConsoleCommand("regsvr32.exe", $"/s \"{blowfishPath}\"", out int exitCode, out string stdOut, out string stdErr);
-
-                if (!string.IsNullOrWhiteSpace(stdOut))
-                {
-                    ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Info, Text = stdOut.Trim() });
-                }
-
-                if (!string.IsNullOrWhiteSpace(stdErr))
-                {
-                    ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Warning, Text = stdErr.Trim() });
-                }
-
-                if (exitCode != 0)
-                {
-                    // Task_ProcessExitCodeFailure: Process returned exit code {0}. Execution failed.
-                    string message = string.Format(TextResource.Task_ProcessExitCodeFailure, exitCode);
-                    ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Error, Text = message });
-                }
-                else
-                {
-                    // Ra2RegTask_BlowfishRegistered: Blowfish.dll registered successfully.
-                ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Info, Text = TextResource.Ra2RegTask_BlowfishRegistered });
-                }
-            }
-            else
-            {
-                // Ra2RegTask_BlowfishNotRequired: No need to register Blowfish.dll.
-            ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Info, Text = TextResource.Ra2RegTask_BlowfishNotRequired });
-            }
-
         }
 
         //[DllImport("Blowfish.dll")]

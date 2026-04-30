@@ -301,6 +301,12 @@
   <data name="RuntimeComponentTask_Description" xml:space="preserve">
     <value>檢查執行時元件</value>
   </data>
+  <data name="RuntimeComponentTask_Xna4Installed" xml:space="preserve">
+    <value>XNA Framework 4.0 已安裝。</value>
+  </data>
+  <data name="RuntimeComponentTask_Xna4NotInstalled" xml:space="preserve">
+    <value>XNA Framework 4.0 未安裝。</value>
+  </data>
   <data name="RuntimeComponentTask_DotNet4NotInstalled" xml:space="preserve">
     <value>.NET Framework 4 未安裝。</value>
   </data>
@@ -310,11 +316,11 @@
   <data name="RuntimeComponentTask_DotNet4VersionTooLow" xml:space="preserve">
     <value>當前 .NET Framework 4 的版本號低於 4.8。</value>
   </data>
-  <data name="RuntimeComponentTask_Xna4Installed" xml:space="preserve">
-    <value>XNA Framework 4.0 已安裝。</value>
+  <data name="RuntimeComponentTask_DotNet8Installed" xml:space="preserve">
+    <value>.NET Framework 8.0 已安裝。</value>
   </data>
-  <data name="RuntimeComponentTask_Xna4NotInstalled" xml:space="preserve">
-    <value>XNA Framework 4.0 未安裝。</value>
+	<data name="RuntimeComponentTask_DotNet8NotInstalled" xml:space="preserve">
+    <value>.NET Framework 8.0 未安裝。</value>
   </data>
   <data name="SpeakerNumTask_Description" xml:space="preserve">
     <value>檢查聲音輸出裝置</value>

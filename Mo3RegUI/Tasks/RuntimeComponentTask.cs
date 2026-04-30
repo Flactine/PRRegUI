@@ -2,6 +2,7 @@
 using Mo3RegUI.LocalizationResources;
 using System;
 using System.Globalization;
+using System.IO;  // 新增
 
 namespace Mo3RegUI.Tasks
 {
@@ -37,6 +38,28 @@ namespace Mo3RegUI.Tasks
 
         private void _DoWork(RuntimeComponentTaskParameter p)
         {
+            // ── 原有：检测 XNA 4.0 ─────────────────────────────────────────
+            bool isXna4Installed = IsXNAFramework4Installed();
+            if (isXna4Installed)
+            {
+                ReportMessage(this, new TaskMessageEventArgs()
+                {
+                    Level = MessageLevel.Info,
+                    // RuntimeComponentTask_Xna4Installed: XNA Framework 4.0 is installed.
+                    Text = TextResource.RuntimeComponentTask_Xna4Installed,
+                });
+            }
+            else
+            {
+                ReportMessage(this, new TaskMessageEventArgs()
+                {
+                    Level = MessageLevel.Info,
+                    // RuntimeComponentTask_Xna4NotInstalled: XNA Framework 4.0 is not installed.
+                    Text = TextResource.RuntimeComponentTask_Xna4NotInstalled,
+                });
+            }
+
+            // ── 原有：检测 .NET Framework 4.x ──────────────────────────────
             string net4 = GetInstalledNetFramework4VersionString();
             if (net4 is null)
             {
@@ -69,24 +92,59 @@ namespace Mo3RegUI.Tasks
                 });
             }
 
-            bool isXna4Installed = IsXNAFramework4Installed();
-            if (isXna4Installed)
+            // ── 新增：检测 .NET 8.0 ────────────────────────────────────────
+            bool isDotNet8Installed = IsNetRuntimeInstalled(8);
+            if (isDotNet8Installed)
             {
                 ReportMessage(this, new TaskMessageEventArgs()
                 {
                     Level = MessageLevel.Info,
-                    // RuntimeComponentTask_Xna4Installed: XNA Framework 4.0 is installed.
-                    Text = TextResource.RuntimeComponentTask_Xna4Installed,
+                    // RuntimeComponentTask_DotNet8Installed: .NET 8.0 Runtime is installed.
+                    Text = TextResource.RuntimeComponentTask_DotNet8Installed,
                 });
             }
             else
             {
                 ReportMessage(this, new TaskMessageEventArgs()
                 {
-                    Level = MessageLevel.Info,
-                    // RuntimeComponentTask_Xna4NotInstalled: XNA Framework 4.0 is not installed.
-                    Text = TextResource.RuntimeComponentTask_Xna4NotInstalled,
+                    Level = MessageLevel.Error,
+                    // RuntimeComponentTask_DotNet8NotInstalled: .NET 8.0 Runtime is not installed.
+                    Text = TextResource.RuntimeComponentTask_DotNet8NotInstalled,
                 });
+            }
+        }
+
+        // ── 新增：检测现代 .NET（5/6/7/8/9...）是否安装 ──────────────────
+        /// <summary>
+        /// 检查指定主版本号的 .NET Runtime 是否已安装。
+        /// 原理：检查 %ProgramFiles%\dotnet\shared\Microsoft.NETCore.App\ 下
+        /// 是否存在以该主版本号开头的子目录（Windows 官方安装路径）。
+        /// </summary>
+        /// <param name="majorVersion">主版本号，例如 8 表示 .NET 8</param>
+        private static bool IsNetRuntimeInstalled(int majorVersion)
+        {
+            try
+            {
+                // 官方安装路径（64 位与 32 位均适用）
+                string dotnetPath = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                    @"dotnet\shared\Microsoft.NETCore.App");
+
+                if (!Directory.Exists(dotnetPath))
+                    return false;
+
+                // 枚举子目录，只要有任意一个以 "8." 开头即视为已安装
+                foreach (string dir in Directory.EnumerateDirectories(dotnetPath))
+                {
+                    string dirName = Path.GetFileName(dir);
+                    if (dirName.StartsWith(majorVersion + ".", StringComparison.Ordinal))
+                        return true;
+                }
+                return false;
+            }
+            catch (Exception)
+            {
+                return false;
             }
         }
 
@@ -142,7 +200,6 @@ namespace Mo3RegUI.Tasks
             {
                 return false;
             }
-
         }
     }
 }

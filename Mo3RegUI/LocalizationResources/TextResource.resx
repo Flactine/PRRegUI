@@ -301,6 +301,12 @@ It is recommended to always use a modern renderer patch on Windows 8/10/11, such
   <data name="RuntimeComponentTask_Description" xml:space="preserve">
     <value>Check Runtime Components</value>
   </data>
+  <data name="RuntimeComponentTask_Xna4Installed" xml:space="preserve">
+    <value>XNA Framework 4.0 is installed.</value>
+  </data>
+  <data name="RuntimeComponentTask_Xna4NotInstalled" xml:space="preserve">
+    <value>XNA Framework 4.0 is not installed.</value>
+  </data>
   <data name="RuntimeComponentTask_DotNet4NotInstalled" xml:space="preserve">
     <value>.NET Framework 4 is not installed.</value>
   </data>
@@ -310,11 +316,11 @@ It is recommended to always use a modern renderer patch on Windows 8/10/11, such
   <data name="RuntimeComponentTask_DotNet4VersionTooLow" xml:space="preserve">
     <value>The current .NET Framework 4 version is lower than 4.8.</value>
   </data>
-  <data name="RuntimeComponentTask_Xna4Installed" xml:space="preserve">
-    <value>XNA Framework 4.0 is installed.</value>
+  <data name="RuntimeComponentTask_DotNet8Installed" xml:space="preserve">
+    <value>.NET Framework 8.0 is installed.</value>
   </data>
-  <data name="RuntimeComponentTask_Xna4NotInstalled" xml:space="preserve">
-    <value>XNA Framework 4.0 is not installed.</value>
+  <data name="RuntimeComponentTask_DotNet8NotInstalled" xml:space="preserve">
+    <value>.NET Framework 8.0 is not installed.</value>
   </data>
   <data name="SpeakerNumTask_Description" xml:space="preserve">
     <value>Check Audio Output Devices</value>
@@ -353,13 +359,13 @@ It is recommended to always use a modern renderer patch on Windows 8/10/11, such
     <value>Execution Complete</value>
   </data>
   <data name="Constants_GameName" xml:space="preserve">
-    <value>Mental Omega 3.3.6</value>
+    <value>Project Rush: Conquer</value>
   </data>
   <data name="Constants_AuthorName" xml:space="preserve">
     <value>SadPencil</value>
   </data>
   <data name="Constants_AppName" xml:space="preserve">
-    <value>Register for Mental Omega 3.3.6</value>
+    <value>Register for Project Rush: Conquer</value>
   </data>
   <data name="MainWindow_GitHubUrlButton" xml:space="preserve">
     <value>View on GitHub</value>

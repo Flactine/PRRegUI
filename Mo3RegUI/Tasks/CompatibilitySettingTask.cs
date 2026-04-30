@@ -33,14 +33,8 @@ namespace Mo3RegUI.Tasks
             var dpiUnawareExePath = new List<string>
             {
             };
-            if (Constants.LauncherExeDpiUnaware)
-            {
-                dpiUnawareExePath.Add(Path.Combine(p.GameDir, Constants.LauncherExeName));
-            }
-            else
-            {
-                dpiAwareExePath.Add(Path.Combine(p.GameDir, Constants.LauncherExeName));
-            }
+
+            dpiAwareExePath.Add(Path.Combine(p.GameDir, Constants.LauncherExeName));
 
             foreach (string exePath in dpiAwareExePath)
             {
