@@ -32,7 +32,7 @@ namespace Mo3RegUI.ViewModel.Tasks
             // ResolutionTask_DesktopResolution: Desktop resolution detected: {0}×{1}.
             ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Info, Text = LocalizedText.FromResource(nameof(TextResource.ResolutionTask_DesktopResolution), hostResolution.Width, hostResolution.Height) });
 
-            ScreenResolution maxResolution = "1920x1200";
+            ScreenResolution maxResolution = "3840x2160";
             ScreenResolution fallbackResolutionIfTooLarge = "1920x1080";
 
             ScreenResolution finalResolution;

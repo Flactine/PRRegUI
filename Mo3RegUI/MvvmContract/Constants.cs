@@ -5,10 +5,10 @@ namespace Mo3RegUI.MvvmContract
     public static class Constants
     {
         public static string GameName => TextResource.Constants_GameName;
-        public const string EnglishGameName = "Mental Omega 3.3.6";
+        public const string EnglishGameName = "Project Rush: Conquer";
 
         public static string AppName => TextResource.Constants_AppName;
-        public const string EnglishAppName = "Register for Mental Omega 3.3.6";
+        public const string EnglishAppName = "Register for " + EnglishGameName;
 
         public const string Version = "v2.7.0";
         public const string AssemblyVersion = "2.7.0.0";
@@ -21,25 +21,31 @@ namespace Mo3RegUI.MvvmContract
         public const bool ShowAuthorName = true;
         public const string RepoUri = "https://github.com/SadPencil/Mo3RegUI"; // Change to your repo if you have forked it. Note: this is REQUIRED by GPLv3.
 
-        public const string GameConfigIniName = "RA2MO.ini";
-        public const string LauncherExeName = "MentalOmegaClient.exe";
+        public const string GameConfigIniName = "RA2PR.ini";
+        public const string LauncherExeName = "PRLauncher.exe";
         public const string GameExeName = "gamemd.exe";
         public const string SecondaryGameExeName = "Syringe.exe";
 
         public static readonly string[] VulnerableAvExes = new string[] {
-            "cncnet5.dll",
-            "cncnet5mo.dll",
-            "ares.dll",
-            "Phobos.dll",
+            "CnCNet-Spawner.dll",
+            "rename.dll",
             "Syringe.exe",
-            "Map Editor/FinalAlert2MO.exe",
-            "Map Editor/Syringe.exe",
-            "Resources/ddraw_dxwnd.dll",
+            "Patches/Ares.dll",
+            "Patches/EditableCSF.dll",
+            "Patches/IHCore.dll",
+            "Patches/IHInspector.dll",
+            "Patches/IHLibList.dll",
+            "Patches/Kaleidoscope.dll",
+            "Patches/Phobos.dll",
+            "Patches/ProjectRush.dll",
+            "Patches/SIWinterIsComing.dll",
+            "Patches/SyringeEx.dll",
+            "Resources/clientdx.exe",
         };
 
         public const bool CheckDirectXRuntime = false;
-        public const string CnCDDrawDllName = "cnc-ddraw.dll";
-        public const string CnCDDrawIniName = "cnc-ddraw.ini";
+        public const string CnCDDrawDllName = "Compatibility/DLL/cnc-ddraw.dll";
+        public const string CnCDDrawIniName = "Compatibility/Configs/cnc-ddraw.ini";
         public const bool LauncherExeDpiUnaware = false;
         public const bool ExeRunAsAdmin = true;
 

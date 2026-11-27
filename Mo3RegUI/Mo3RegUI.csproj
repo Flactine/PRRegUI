@@ -168,12 +168,17 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>TextResource.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="LocalizationResources\TextResource.ru-RU.resx" />
+    <EmbeddedResource Include="LocalizationResources\TextResource.ru-RU.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="LocalizationResources\TextResource.zh-Hant.resx" />
-    <EmbeddedResource Include="LocalizationResources\TextResource.zh-Hans.resx" />
+    <EmbeddedResource Include="LocalizationResources\TextResource.zh-Hans.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="LocalizationResources\TextResource.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>TextResource.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

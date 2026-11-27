@@ -376,13 +376,13 @@
     <value>Выполнение завершено</value>
   </data>
   <data name="Constants_GameName" xml:space="preserve">
-    <value>Mental Omega 3.3.6</value>
+    <value>Проект Раш: Завоёвывай</value>
   </data>
   <data name="Constants_AuthorName" xml:space="preserve">
     <value>SadPencil</value>
   </data>
   <data name="Constants_AppName" xml:space="preserve">
-    <value>Активатор для Mental Omega 3.3.6</value>
+    <value>Активатор для Проект Раш: Завоёвывай</value>
   </data>
   <data name="MainWindow_GitHubUrlButton" xml:space="preserve">
     <value>Посмотреть на GitHub</value>

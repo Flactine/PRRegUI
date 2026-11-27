@@ -115,7 +115,7 @@ namespace Mo3RegUI.LocalizationResources {
         }
         
         /// <summary>
-        ///   查找类似 Register for Mental Omega 3.3.6 的本地化字符串。
+        ///   查找类似 Register for Project Rush: Conquer 的本地化字符串。
         /// </summary>
         public static string Constants_AppName {
             get {
@@ -133,7 +133,7 @@ namespace Mo3RegUI.LocalizationResources {
         }
         
         /// <summary>
-        ///   查找类似 Mental Omega 3.3.6 的本地化字符串。
+        ///   查找类似 Project Rush: Conquer 的本地化字符串。
         /// </summary>
         public static string Constants_GameName {
             get {
