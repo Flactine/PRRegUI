@@ -39,6 +39,8 @@ namespace Mo3RegUI.ViewModel.Tasks
                 return;
             }
 
+            bool allRulesAdded = true;
+
             foreach (string exePath in new string[] {
                     Path.Combine(p.GameDir, Constants.GameExeName),
                     Path.Combine(p.GameDir, "Resources","clientdx.exe"),
@@ -53,23 +55,16 @@ namespace Mo3RegUI.ViewModel.Tasks
                     // Remove old firewall exceptions matching the hash. Ignore the potential errors since the item can either exist or not
                     ConsoleCommandManager.RunConsoleCommand("cmd.exe", "/c \"chcp 65001 > NUL && netsh advfirewall firewall delete rule name=\\\"Mo3RegUI-" + direction + "-" + ExePathHash32 + "\\\" dir=" + direction + "\"", out _, out _, out _);
 
-                    // Add firewall exception
-                    ConsoleCommandManager.RunConsoleCommand("cmd.exe", "/c \"chcp 65001 > NUL && netsh advfirewall firewall add rule name=\\\"Mo3RegUI-" + direction + "-" + ExePathHash32 + "\\\" dir=" + direction + " action=allow program=\\\"" + exePath + "\\\"\"", out int exitCode, out string stdOut, out string stdErr);
-
-                    if (!string.IsNullOrWhiteSpace(stdOut))
-                    {
-                        // External command output; not translatable.
-                        ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Info, Text = LocalizedText.FromLiteral(stdOut.Trim()) });
-                    }
-
-                    if (!string.IsNullOrWhiteSpace(stdErr))
-                    {
-                        // External command output; not translatable.
-                        ReportMessage(this, new TaskMessageEventArgs() { Level = MessageLevel.Warning, Text = LocalizedText.FromLiteral(stdErr.Trim()) });
-                    }
+                    // Add firewall exception. The command prints one "Ok." line for every rule it
+                    // creates (four programs times two directions); relaying that raw output would
+                    // bury the log under identical, untranslatable lines, so only the result is
+                    // reported.
+                    ConsoleCommandManager.RunConsoleCommand("cmd.exe", "/c \"chcp 65001 > NUL && netsh advfirewall firewall add rule name=\\\"Mo3RegUI-" + direction + "-" + ExePathHash32 + "\\\" dir=" + direction + " action=allow program=\\\"" + exePath + "\\\"\"", out int exitCode, out _, out _);
 
                     if (exitCode != 0)
                     {
+                        allRulesAdded = false;
+
                         // Task_ProcessExitCodeFailure: Process returned exit code {0}. Execution failed.
                         ReportMessage(this, new TaskMessageEventArgs()
                         {
@@ -78,6 +73,16 @@ namespace Mo3RegUI.ViewModel.Tasks
                         });
                     }
                 }
+            }
+
+            if (allRulesAdded)
+            {
+                // FirewallSettingTask_Success: Firewall exception settings have been successfully completed.
+                ReportMessage(this, new TaskMessageEventArgs()
+                {
+                    Level = MessageLevel.Info,
+                    Text = LocalizedText.FromResource(nameof(TextResource.FirewallSettingTask_Success)),
+                });
             }
         }
 

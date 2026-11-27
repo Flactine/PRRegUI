@@ -259,6 +259,15 @@ namespace Mo3RegUI.LocalizationResources {
         }
         
         /// <summary>
+        ///   查找类似 Firewall exception settings have been successfully completed. 的本地化字符串。
+        /// </summary>
+        public static string FirewallSettingTask_Success {
+            get {
+                return ResourceManager.GetString("FirewallSettingTask_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Check Foreground Lock Timeout 的本地化字符串。
         /// </summary>
         public static string ForegroundLockTimeoutTask_Description {

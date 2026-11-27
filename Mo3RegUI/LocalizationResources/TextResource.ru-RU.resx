@@ -192,6 +192,9 @@
   <data name="FirewallSettingTask_OsVersionTooLow" xml:space="preserve">
     <value>Версия Windows слишком старая. Пожалуйста, настройте Брандмауэр Windows вручную.</value>
   </data>
+  <data name="FirewallSettingTask_Success" xml:space="preserve">
+    <value>Настройка исключений брандмауэра успешно завершена.</value>
+  </data>
   <data name="ClientVolumeTask_Description" xml:space="preserve">
     <value>Проверка громкости</value>
   </data>

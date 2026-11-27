@@ -192,6 +192,9 @@
   <data name="FirewallSettingTask_OsVersionTooLow" xml:space="preserve">
     <value>Windows 版本过低。请手动设置 Windows 防火墙。</value>
   </data>
+  <data name="FirewallSettingTask_Success" xml:space="preserve">
+    <value>防火墙例外项设置成功。</value>
+  </data>
   <data name="ClientVolumeTask_Description" xml:space="preserve">
     <value>检查音量</value>
   </data>

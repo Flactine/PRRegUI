@@ -192,6 +192,9 @@
   <data name="FirewallSettingTask_OsVersionTooLow" xml:space="preserve">
     <value>Windows version is too low. Please set Windows Firewall manually.</value>
   </data>
+  <data name="FirewallSettingTask_Success" xml:space="preserve">
+    <value>Firewall exception settings have been successfully completed.</value>
+  </data>
   <data name="ClientVolumeTask_Description" xml:space="preserve">
     <value>Check Volume</value>
   </data>
