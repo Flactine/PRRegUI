@@ -85,7 +85,7 @@ namespace Mo3RegUI.ViewModel
         public static string GetDefaultFileName(CultureInfo culture)
         {
             string languageTag = string.IsNullOrEmpty(culture.Name) ? "en" : culture.Name;
-            return $"Mo3RegUI-log-{languageTag}-{DateTime.Now:yyyyMMdd-HHmmss}.md";
+            return $"PRRegUI-log-{languageTag}-{DateTime.Now:yyyyMMdd-HHmmss}.md";
         }
 
         /// <summary>

@@ -53,13 +53,13 @@ namespace Mo3RegUI.ViewModel.Tasks
                     string ExePathHash32 = GetExePathHashHex32(exePath);
 
                     // Remove old firewall exceptions matching the hash. Ignore the potential errors since the item can either exist or not
-                    ConsoleCommandManager.RunConsoleCommand("cmd.exe", "/c \"chcp 65001 > NUL && netsh advfirewall firewall delete rule name=\\\"Mo3RegUI-" + direction + "-" + ExePathHash32 + "\\\" dir=" + direction + "\"", out _, out _, out _);
+                    ConsoleCommandManager.RunConsoleCommand("cmd.exe", "/c \"chcp 65001 > NUL && netsh advfirewall firewall delete rule name=\\\"PRRegUI-" + direction + "-" + ExePathHash32 + "\\\" dir=" + direction + "\"", out _, out _, out _);
 
                     // Add firewall exception. The command prints one "Ok." line for every rule it
                     // creates (four programs times two directions); relaying that raw output would
                     // bury the log under identical, untranslatable lines, so only the result is
                     // reported.
-                    ConsoleCommandManager.RunConsoleCommand("cmd.exe", "/c \"chcp 65001 > NUL && netsh advfirewall firewall add rule name=\\\"Mo3RegUI-" + direction + "-" + ExePathHash32 + "\\\" dir=" + direction + " action=allow program=\\\"" + exePath + "\\\"\"", out int exitCode, out _, out _);
+                    ConsoleCommandManager.RunConsoleCommand("cmd.exe", "/c \"chcp 65001 > NUL && netsh advfirewall firewall add rule name=\\\"PRRegUI-" + direction + "-" + ExePathHash32 + "\\\" dir=" + direction + " action=allow program=\\\"" + exePath + "\\\"\"", out int exitCode, out _, out _);
 
                     if (exitCode != 0)
                     {
